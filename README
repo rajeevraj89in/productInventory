@@ -1,0 +1,78 @@
+# ProductInventory
+
+Simple product inventory service — tracks products, and basic categories (list, add, update). This README contains quick-start, configuration, and development notes.
+
+## Features
+- CRUD for products
+- Product and category management
+- Basic validations and error handling
+- REST API (HTTP) and CLI-friendly commands
+
+## Tech stack (suggested)
+- Language: Node.js / TypeScript (or your preferred language)
+- Web: Express (or equivalent)
+- Database: Mongodb
+- Tests: Jest
+
+## Prerequisites
+- Node.js >= 18 (or runtime of choice)
+- Mongodb
+- git, npm
+
+## Quick start (Node.js example)
+1. Clone
+    ```
+    git clone <repo-url>
+    cd productinventory
+    ```
+2. Install
+    ```
+    npm install
+    ```
+3. Configure environment (create `.env` from `.env.example`)
+    ```
+    PORT=3000
+    DATABASE_URL=Your URL
+    NODE_ENV=development
+    ```
+4. Run migrations (if applicable)
+    ```
+    npm run migrate
+    ```
+5. Start dev server
+    ```
+    npm run dev
+    ```
+## Environment variables (example)
+- PORT — HTTP port (default: 3000)
+- MONGODB_URI — connection string for your DB
+- NODE_ENV — development | production | test
+
+## API (example endpoints)
+- GET /api/products — list products (supports pagination, filtering)
+- GET /api/products/:id — get product details
+- POST /api/products — create product
+  - body: { name, price, category_id }
+- PUT /products/:id — update product
+
+Responses follow JSON with standard HTTP status codes.
+
+## Data model (example)
+- Product
+  - _id (uuid)
+  - name (string)
+  - price (number)
+  - category_id (string)
+- Category (optional)
+  - _id, name
+
+## Contributing
+- Fork, create feature branch, open PR with tests
+- Follow existing code style and add tests for new behavior
+- Keep changes small and focused
+
+## License
+Specify project license (e.g., MIT). Update LICENSE file accordingly.
+
+## Notes
+- This README is a template. Replace examples (commands, tech choices) with actual implementation details present in the repo.
